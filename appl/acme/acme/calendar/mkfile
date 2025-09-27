@@ -1,0 +1,22 @@
+<$ROOT/mkconfig
+PROOT=../../../..
+INCLUDES=-I$PROOT/module
+
+TARG=Calendar.dis
+
+MODULES=\
+	$PROOT/module/acmewin.m\
+
+SYSMODULES=\
+	arg.m\
+	bufio.m\
+	daytime.m\
+	draw.m\
+	readdir.m\
+	sh.m\
+	string.m\
+	sys.m\
+
+DISBIN=$PROOT/acme/dis
+<$ROOT/mkfiles/mkdis
+

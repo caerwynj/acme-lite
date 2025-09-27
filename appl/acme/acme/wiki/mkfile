@@ -1,0 +1,20 @@
+<$ROOT/mkconfig
+PROOT=../../../..
+INCLUDES=-I$PROOT/module
+
+TARG=Wiki.dis
+
+MODULES=\
+	$PROOT/module/acmewin.m\
+
+SYSMODULES=\
+	arg.m\
+	bufio.m\
+	draw.m\
+	names.m\
+	sh.m\
+	string.m\
+	sys.m\
+
+DISBIN=$PROOT/acme/dis
+<$ROOT/mkfiles/mkdis

@@ -1,0 +1,22 @@
+<$ROOT/mkconfig
+PROOT=../..
+INCLUDES=-I$PROOT/module
+DIRS=\
+	dict\
+	wikifs\
+	
+TARG=\
+	acmeevent.dis\
+	esort.dis\
+	js.dis\
+	linpack.dis\
+	localcron.dis\
+	rng.dis\
+
+MODULES=
+SYSMODULES=
+DISBIN=$PROOT/dis
+
+<$ROOT/mkfiles/mkdis
+<$ROOT/mkfiles/mksubdirs
+

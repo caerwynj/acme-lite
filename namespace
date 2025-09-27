@@ -1,0 +1,3 @@
+bind -a /dis/lib dis/lib
+bind -b dis /dis
+bind -b acme /acme

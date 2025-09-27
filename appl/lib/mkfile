@@ -1,0 +1,19 @@
+<$ROOT/mkconfig
+PROOT=../..
+INCLUDES=-I$PROOT/module
+
+TARG=\
+	acmewin.dis\
+	menuhit.dis\
+	midi.dis\
+	wmclient.dis\
+
+MODULES=\
+	$PROOT/module/acmewin.m\
+	$PROOT/module/menuhit.m\
+	$PROOT/module/wmclient.m\
+
+SYSMODULES=
+DISBIN=$PROOT/dis/lib
+
+<$ROOT/mkfiles/mkdis

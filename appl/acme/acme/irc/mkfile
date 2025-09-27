@@ -1,0 +1,23 @@
+<$ROOT/mkconfig
+PROOT=../../../..
+INCLUDES=-I$PROOT/module
+
+TARG=\
+	Chat.dis\
+	airc.dis\
+	irc.dis\
+
+MODULES=\
+	irc.m\
+	$PROOT/module/acmewin.m\
+
+SYSMODULES=\
+	arg.m\
+	bufio.m\
+	draw.m\
+	string.m\
+	sys.m\
+
+DISBIN=$PROOT/acme/dis
+<$ROOT/mkfiles/mkdis
+

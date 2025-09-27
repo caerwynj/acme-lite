@@ -1,0 +1,35 @@
+<$ROOT/mkconfig
+PROOT=../..
+INCLUDES=-I$PROOT/module
+
+DIRS=\
+
+TARG=\
+	clock.dis\
+	colors.dis\
+	lens.dis\
+	view.dis\
+	wm.dis\
+
+MODULES=\
+	$PROOT/module/menuhit.m\
+
+SYSMODULES=\
+	arg.m\
+	bufio.m\
+	daytime.m\
+	draw.m\
+	imagefile.m\
+	math.m\
+	plumbmsg.m\
+	sh.m\
+	string.m\
+	sys.m\
+	winplace.m\
+	wmclient.m\
+	wmsrv.m\
+
+DISBIN=$PROOT/dis/wm
+
+<$ROOT/mkfiles/mkdis
+<$ROOT/mkfiles/mksubdirs

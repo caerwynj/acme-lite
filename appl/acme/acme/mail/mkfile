@@ -1,0 +1,26 @@
+<$ROOT/mkconfig
+PROOT=../../../..
+INCLUDES=-I$PROOT/module
+
+TARG=\
+	Mail.dis\
+	Mailpop3.dis\
+	mkbox.dis\
+
+MODULES=\
+	$PROOT/module/acmewin.m\
+
+SYSMODULES=\
+	arg.m\
+	bufio.m\
+	daytime.m\
+	draw.m\
+	encoding.m\
+	factotum.m\
+	pop3.m\
+	sh.m\
+	sys.m\
+
+DISBIN=$PROOT/acme/dis
+<$ROOT/mkfiles/mkdis
+

@@ -1,0 +1,24 @@
+<$ROOT/mkconfig
+PROOT=../../../..
+INCLUDES=-I$PROOT/module
+
+TARG=adeb.dis
+
+MODULES=adeb.m\
+	$PROOT/module/acmewin.m\
+
+SYSMODULES=\
+	arg.m\
+	bufio.m\
+	debug.m\
+	dis.m\
+	draw.m\
+	plumbmsg.m\
+	readdir.m\
+	string.m\
+	sys.m\
+	workdir.m\
+
+DISBIN=$PROOT/acme/dis
+<$ROOT/mkfiles/mkdis
+

@@ -1,0 +1,10 @@
+<$ROOT/mkconfig
+
+DIRS=\
+	charon\
+	cmd\
+	acme\
+	lib\
+	wm\
+
+<$ROOT/mkfiles/mksubdirs

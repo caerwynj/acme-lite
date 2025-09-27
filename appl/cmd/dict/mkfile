@@ -1,0 +1,44 @@
+<$ROOT/mkconfig
+PROOT=../../..
+INCLUDES=-I$PROOT/module
+
+TARG=\
+	simple.dis\
+	utils.dis\
+	mkindex.dis\
+	pgw.dis\
+	roget.dis\
+	wikipedia.dis\
+	oeis.dis\
+	pg.dis\
+	adict.dis\
+
+MODULES=\
+	dictm.m\
+	dict.m\
+	utils.m\
+	$PROOT/module/acmewin.m\
+
+SYSMODULES=\
+	bufio.m\
+
+DISBIN=$PROOT/dis/dict
+
+<$ROOT/mkfiles/mkdis
+
+install:V:	$BINTARG $PROOT/dis/dict.dis $PROOT/acme/dis/adict.dis
+%.install:V:	$DISBIN/%
+%.installall:V:	$DISBIN/%
+
+$PROOT/dis/dict.dis:	dict.dis
+	rm -f $target && cp dict.dis $target
+
+$PROOT/acme/dis/adict.dis: adict.dis
+	rm -f $target && cp adict.dis $target
+
+$DISBIN/%:	%.sh
+	cp $stem.sh $target && chmod a+rx $target
+
+nuke:V:
+	rm -f $PROOT/dis/dict.dis
+	rm -f $PROOT/acme/dis/adict.dis
