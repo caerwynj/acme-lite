@@ -68,14 +68,23 @@ zpointer: Draw->Pointer;
 
 eventproc()
 {
-	wmsize := startwmsize();
+	wmresize := startwmresize();
 	for(;;) alt{
-	wmsz := <-wmsize =>
-		win.image = win.screen.newwindow(wmsz, Draw->Refnone, Draw->Nofill);
-		p := ref zpointer;
-		mainwin = win.image;
-		p.buttons = Acme->M_RESIZE;
-		cmouse <-= p;
+	<-wmresize =>
+		token := readwinname();
+		if(token != nil){
+			newimg := display.namedimage(token);
+			if(newimg != nil){
+				display.image = newimg;
+				wmclient->win.wmctl(sys->sprint("!reshape . -1 %s", r2s(newimg.r)));
+				if(win.image != mainwin){
+					mainwin = win.image;
+					p := ref zpointer;
+					p.buttons = Acme->M_RESIZE;
+					cmouse <-= p;
+				}
+			}
+		}
 	e := <-win.ctl or
 	e = <-win.ctxt.ctl =>
 		p := ref zpointer;
@@ -135,39 +144,34 @@ killwins()
 	wmclient->win.wmctl("exit");
 }
 
-startwmsize(): chan of Rect
+startwmresize(): chan of int
 {
-	rchan := chan of Rect;
-	fd := sys->open("/dev/wmsize", Sys->OREAD);
+	rchan := chan of int;
+	fd := sys->open("/dev/draw/wmevent", Sys->OREAD);
 	if(fd == nil)
 		return rchan;
 	sync := chan of int;
-	spawn wmsizeproc(sync, fd, rchan);
+	spawn wmresizeproc(sync, fd, rchan);
 	<-sync;
 	return rchan;
 }
 
-Wmsize: con 1+4*12;		# 'm' plus 4 12-byte decimal integers
-
-wmsizeproc(sync: chan of int, fd: ref Sys->FD, ptr: chan of Rect)
+wmresizeproc(sync: chan of int, fd: ref Sys->FD, ptr: chan of int)
 {
 	sync <-= sys->pctl(0, nil);
-
-	b:= array[Wmsize] of byte;
-	while(sys->read(fd, b, len b) > 0){
-		p := bytes2rect(b);
-		if(p != nil)
-			ptr <-= *p;
-	}
+	b := array[32] of byte;
+	while(sys->read(fd, b, len b) > 0)
+		ptr <-= 1;
 }
 
-bytes2rect(b: array of byte): ref Rect
+readwinname(): string
 {
-	if(len b < Wmsize || int b[0] != 'm')
+	fd := sys->open("/dev/draw/winname", Sys->OREAD);
+	if(fd == nil)
 		return nil;
-	x := int string b[1:13];
-	y := int string b[13:25];
-#	but := int string b[25:37];
-#	msec := int string b[37:49];
-	return ref Rect((0,0), (x, y));
+	buf := array[64] of byte;
+	n := sys->read(fd, buf, len buf);
+	if(n <= 0)
+		return nil;
+	return string buf[0:n];
 }
